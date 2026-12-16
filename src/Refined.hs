@@ -325,6 +325,7 @@ instance (FromJSONKey a, Predicate p a) => FromJSONKey (Refined p a) where
 -- | @since 0.4
 instance (ToJSON a) => ToJSON (Refined p a) where
   toJSON = Aeson.toJSON . unrefine
+  toEncoding = Aeson.toEncoding . unrefine
 
 -- | @since 0.6.3
 instance (ToJSONKey a) => ToJSONKey (Refined p a) where

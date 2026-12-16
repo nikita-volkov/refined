@@ -83,7 +83,7 @@ library
     , text             >= 1.2
     , these-skinny     >= 0.7.5
   if flag(aeson)
-    build-depends: aeson >= 0.9
+    build-depends: aeson >= 0.10
     cpp-options: -DHAVE_AESON
   if flag(QuickCheck)
     build-depends: QuickCheck >= 2.1
