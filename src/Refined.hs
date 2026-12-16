@@ -309,6 +309,9 @@ instance (Read x, Predicate p x) => Read (Refined p x) where
 -- | @since 0.4
 instance (FromJSON a, Predicate p a) => FromJSON (Refined p a) where
   parseJSON = refineFail <=< Aeson.parseJSON
+#if MIN_VERSION_aeson(2,2,0)
+  omittedField = refineFail =<< Aeson.omittedField
+#endif
 
 instance (FromJSONKey a, Predicate p a) => FromJSONKey (Refined p a) where
   fromJSONKey = case Aeson.fromJSONKey @a of
